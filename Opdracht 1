@@ -1,0 +1,58 @@
+import os
+from datetime import *
+from os import write
+
+#hoofdfolder/directory
+if os.path.exists("Emailhandtekeningen"):
+    print("Deze directory bestaat al.")
+else:
+    os.mkdir("Emailhandtekeningen")
+
+#log
+def loggin(taak):
+    with open("Emailhandtekeningen/log.txt", mode="a") as log:
+        wnr = datetime.now().strftime("%y-%m-%d / %H:%M:%S")
+        log.write(f"{taak}, werd op {wnr} aangemaakt.\n")
+        log.close()
+
+
+#subfolders handtekeningen
+with open("Emailhandtekeningen/HR.csv",mode="a") as handtekeningHR:
+    handtekeningHR.write("HR department")
+    handtekeningHR.close()
+    loggin("Handtekening voor HR is aangemaakt.")
+
+with open("Emailhandtekeningen/IT.csv", mode = "a") as handtekeningIT:
+    handtekeningIT.write("IT department")
+    handtekeningIT.close()
+    loggin("Handtekening voor IT is aangemaakt.")
+
+with open("Emailhandtekeningen/Payroll.csv",mode="a") as handtekeningPayroll:
+    handtekeningPayroll.write("Payroll department")
+    handtekeningPayroll.close()
+    loggin("Handtekening voor Payroll is aangemaakt.")
+
+with open("Emailhandtekeningen/Finance.csv", mode= "a") as handtekeningFinance:
+    handtekeningFinance.write("Finance department")
+    handtekeningFinance.close()
+    loggin("Handtekening voor Finance is aangemaakt.")
+
+#reading rights
+with open("Emailhandtekeningen/HR.csv",mode="r") as readHR:
+    print(readHR.read())
+    readHR.close()
+    loggin("De handtekening van HR werd bekeken.")
+
+with open("Emailhandtekeningen/IT.csv",mode="r") as readIT:
+    print(readIT.read())
+    readIT.close()
+    loggin("De handtekening van IT werd bekeken.")
+
+with open("Emailhandtekeningen/Payroll.csv",mode="r") as readPayroll:
+    print(readPayroll.read())
+    readPayroll.close()
+    loggin("De handtekening van Payroll werd bekeken.")
+with open("Emailhandtekeningen/Finance.csv",mode="r") as readFinance:
+    print(readFinance.read())
+    readFinance.close()
+    loggin("De handtekening van Finance werd bekeken.")
